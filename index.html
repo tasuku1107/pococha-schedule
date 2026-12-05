@@ -210,6 +210,9 @@ body {
     <section class="card detail" id="news-card" hidden aria-labelledby="news-heading">
       <h2 id="news-heading"><span aria-hidden="true">📢</span> お知らせ</h2><p class="copy" id="news"></p>
     </section>
+    <section class="card detail" id="birthday-card" hidden aria-labelledby="birthday-heading">
+      <h2 id="birthday-heading"><span aria-hidden="true">🎂</span> 今日の誕生日占い</h2><p class="copy" id="birthday"></p>
+    </section>
     <section class="card detail" id="fortune-card" hidden aria-labelledby="fortune-heading">
       <h2 id="fortune-heading"><span aria-hidden="true">🔮</span> 占いについて</h2><p class="copy" id="fortune"></p>
     </section>
@@ -243,7 +246,9 @@ body {
   "note": "日中は、時間があれば入ります。",
   "updated": "2026-12-06T00:16:37+09:00",
   "news": "12/7（月）の配信は、夜21時から23時です。日中は、時間があれば入ります。",
-  "fortune": ""
+  "fortune": "",
+  "birthday_date": "",
+  "birthday": ""
 }
 </script>
 <script>
@@ -297,6 +302,9 @@ body {
       byId(field).textContent = value(field);
       byId(field + "-card").hidden = !value(field);
     }
+    const birthday = value("birthday_date") === today ? value("birthday") : "";
+    byId("birthday").textContent = birthday;
+    byId("birthday-card").hidden = !birthday;
   }
   render(new Date());
   setInterval(() => render(new Date()), 30_000);
