@@ -111,6 +111,8 @@ body {
 .today {padding:13px 11px 12px;background:linear-gradient(140deg,var(--panel),var(--soft))}
 .today .art {opacity:.19}
 .card {box-shadow:0 5px 17px #3511300d}
+.guide {display:block;text-align:center;padding:10px 12px;border:1px solid var(--edge);border-radius:999px;background:var(--panel);box-shadow:0 5px 17px #3511300d;font-weight:850;color:inherit;text-decoration:none}
+.guide[hidden] {display:none}
 .contact-card {padding:13px 12px}
 .contact-card h2 {font-size:1.06rem;margin:0;font-weight:850}
 .contact-intro {font-size:.88rem;line-height:1.56;margin:4px 0 9px;color:var(--muted)}
@@ -190,6 +192,7 @@ body {
 </header>
 
   <div class="stack">
+    <a class="guide" id="birthday-guide" href="#birthday-card" hidden>🎂 今日の誕生日占いを更新しました</a>
     <section class="card today" id="today" aria-labelledby="today-heading" data-mode="normal">
       <svg class="art" viewBox="0 0 120 106" aria-hidden="true" fill="none">
         <path d="M89 11a24 24 0 1 0 19 39A22 22 0 0 1 89 11Z" fill="currentColor" opacity=".24"/>
@@ -240,12 +243,12 @@ body {
 <script id="state" type="application/json">
 {
   "mode": "changed",
-  "date": "2026-12-07",
+  "date": "2026-12-06",
   "start": "21:00",
   "end": "23:00",
   "note": "日中は、時間があれば入ります。",
-  "updated": "2026-12-06T00:16:37+09:00",
-  "news": "12/7（月）の配信は、夜21時から23時です。日中は、時間があれば入ります。",
+  "updated": "2026-12-06T00:25:03+09:00",
+  "news": "12/6（日）の配信は、夜21時から23時です。日中は、時間があれば入ります。",
   "fortune": "",
   "birthday_date": "",
   "birthday": ""
@@ -305,6 +308,7 @@ body {
     const birthday = value("birthday_date") === today ? value("birthday") : "";
     byId("birthday").textContent = birthday;
     byId("birthday-card").hidden = !birthday;
+    byId("birthday-guide").hidden = !birthday;
   }
   render(new Date());
   setInterval(() => render(new Date()), 30_000);
