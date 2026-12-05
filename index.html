@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="ポコチャの今日の配信時間、お休み、お知らせはこちら。">
+<title>月あかりの配信室｜ポコチャ配信スケジュール</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --bg:#fff8f5; --bloom:#ffe4ed; --panel:#fffefd; --soft:#fff2ed;
+  --text:#30202d; --muted:#694d60; --accent:#992651; --edge:#e9c9d5;
+  --pink:#ffafc4; --peach:#ffd299; --on-gradient:#401329; --ring:#a02756;
+  font-family:system-ui,"Hiragino Sans","Yu Gothic","Meiryo",sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg:#1c1622; --bloom:#382437; --panel:#2a2131; --soft:#312432;
+    --text:#fff4f8; --muted:#dac6d6; --accent:#ffabc8; --edge:#63475e; --ring:#ffb2c9;
+  }
+}
+* {box-sizing:border-box}
+[hidden] {display:none!important}
+html {-webkit-text-size-adjust:100%}
+body {
+  margin:0; color:var(--text); font-size:16px; line-height:1.55;
+  background:radial-gradient(ellipse at 50% 0,var(--bloom) 0,transparent 27rem),var(--bg);
+  min-height:100vh;
+}
+.shell {
+  width:min(100%,27rem); margin-inline:auto;
+  padding:max(20px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(28px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));
+}
+.masthead {display:flex; justify-content:center; align-items:center; gap:8px; margin-bottom:13px; text-align:center}
+.brand-mark {display:grid; place-items:center; width:30px; height:30px; border:1px solid var(--edge); border-radius:11px; background:var(--soft); color:var(--accent)}
+.brand-mark svg {width:16px;height:16px}
+h1 {font-size:1.06rem; font-weight:850; line-height:1.25; margin:0; letter-spacing:.035em}
+.stack {display:grid; gap:10px}
+.card {border:1px solid var(--edge); border-radius:17px; background:var(--panel)}
+.today {
+  position:relative; isolation:isolate; overflow:hidden; padding:15px 11px 13px; text-align:center;
+  box-shadow:0 7px 20px #25141c12;
+}
+.art {position:absolute; z-index:-1; inset:3px 6px auto auto; width:66px; height:58px; color:var(--accent); opacity:.28; pointer-events:none}
+.date-wrap {display:flex; align-items:baseline; justify-content:center; flex-wrap:wrap; gap:5px; margin-bottom:7px}
+.date {color:var(--muted); font-size:.9rem; font-weight:750}
+.jst {font-size:.66rem; font-weight:650; color:var(--muted)}
+.badge {
+  display:inline-flex; align-items:center; gap:5px; padding:3px 11px;
+  border-radius:999px; color:var(--on-gradient); background:linear-gradient(110deg,var(--pink),var(--peach));
+  font-size:.875rem; font-weight:850; line-height:1.3;
+}
+.badge::before {content:""; width:5px; height:5px; border-radius:50%; background:currentColor}
+.result {margin:8px auto 0; font-size:clamp(.96rem,4.4vw,1.12rem); font-weight:850; line-height:1.5; overflow-wrap:anywhere}
+.today[data-mode="changed"] .result {font-size:clamp(1.65rem,8vw,2.25rem); line-height:1.18; font-variant-numeric:tabular-nums; letter-spacing:-.025em}
+.today[data-mode="off"] .result {font-size:clamp(1.13rem,5.5vw,1.48rem)}
+.note {margin:9px 3px 0; border-top:1px dashed var(--edge); padding-top:7px; font-size:.875rem}
+.note-label {display:block; color:var(--accent); font-size:.72rem; font-weight:800; margin-bottom:1px}
+.copy,.update {white-space:pre-wrap; overflow-wrap:anywhere}
+.updated {color:var(--muted); font-size:.72rem; margin:8px 0 0}
+.detail {padding:11px 13px}
+.detail h2 {font-size:.97rem; font-weight:850; margin:0}
+.detail p {font-size:.91rem; margin:5px 0 0}
+.actions {display:grid; gap:9px}
+.button {
+  display:grid; grid-template-columns:1.05em 1fr 1.05em; align-items:center; gap:7px;
+  min-height:48px; padding:10px 11px; border:1px solid var(--accent); border-radius:13px;
+  background:var(--panel); color:var(--accent); text-align:center; text-decoration:none;
+  font-size:.875rem; font-weight:800; line-height:1.45; overflow-wrap:anywhere;
+}
+.button.primary {background:linear-gradient(115deg,var(--pink),var(--peach)); color:var(--on-gradient); border-color:transparent}
+.button:focus-visible {outline:3px solid var(--ring); outline-offset:3px}
+@media (hover:hover) {.button:hover {text-decoration:underline; text-underline-offset:.18em}}
+.icon {font-size:1rem}
+.button::after {content:""}
+.footer {margin-top:10px; padding:10px 13px; color:var(--muted); font-size:.77rem; line-height:1.6}
+.footer strong {color:var(--text); font-size:.81rem}
+.footer p {margin:2px 0 0}
+.sr-only {position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+
+:root {
+  --bg:#fcf2f8; --bloom:#f5d9ef; --panel:#fffafb; --soft:#fbecf6;
+  --text:#3a2540; --muted:#6b4f6c; --accent:#913e76; --edge:#e8cde3;
+  --booking:#fde5d5; --question:#eee2f8; --letter:#fce7f1;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg:#1e1428; --bloom:#3f264b; --panel:#30213a; --soft:#362740;
+    --text:#fff2fa; --muted:#e1c9df; --accent:#ffc1e4; --edge:#654869;
+    --booking:#4b303c; --question:#3d2e50; --letter:#462c48;
+  }
+}
+body {
+  background:
+    radial-gradient(ellipse at 50% 0,var(--bloom) 0,transparent 34rem),
+    var(--bg);
+}
+.shell {padding-top:max(12px,env(safe-area-inset-top))}
+.masthead {
+  position:relative; display:grid; align-items:center; justify-content:start;
+  isolation:isolate; overflow:hidden; aspect-ratio:2.42; min-height:147px;
+  padding:17px clamp(14px,5vw,25px); border:1px solid #a77caa;
+  border-radius:20px; margin:0 0 11px; text-align:left;
+  background:#39264d; color:#fff9ef; box-shadow:0 8px 24px #21102f31;
+}
+.room-art {position:absolute; inset:0; width:100%; height:100%; z-index:-1}
+.room-title {position:relative; text-shadow:0 2px 12px #221333}
+.room-title p {margin:0 0 7px;color:#ffe4c1;font-size:.67rem;font-weight:800;letter-spacing:.04em}
+.room-title h1 {font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:clamp(1.55rem,7vw,2rem);line-height:1.14;letter-spacing:.055em;font-weight:800}
+.today {padding:13px 11px 12px;background:linear-gradient(140deg,var(--panel),var(--soft))}
+.today .art {opacity:.19}
+.card {box-shadow:0 5px 17px #3511300d}
+.contact-card {padding:13px 12px}
+.contact-card h2 {font-size:1.06rem;margin:0;font-weight:850}
+.contact-intro {font-size:.88rem;line-height:1.56;margin:4px 0 9px;color:var(--muted)}
+.contact-intro strong {color:var(--text)}
+.actions {gap:7px}
+.contact-card .button {
+  grid-template-columns:32px minmax(0,1fr); gap:9px;
+  text-align:left; padding:8px 9px; min-height:55px;
+  color:var(--text); border:1px solid var(--edge);
+  background:var(--letter); font-size:.91rem; line-height:1.34;
+}
+.contact-card .button::after {display:none}
+.contact-card .button.booking {background:var(--booking)}
+.contact-card .button.question {background:var(--question)}
+.contact-card .button .icon {
+  display:grid;place-items:center;width:32px;height:32px;
+  border:1px solid var(--edge);border-radius:10px;background:var(--panel);
+}
+.contact-card .button-text strong {font-weight:850;display:block}
+.contact-card .button-text small {font-size:.81rem;display:block;font-weight:600;color:var(--muted);margin-top:2px;line-height:1.4}
+.shy {font-size:.75rem;color:var(--muted);margin:8px 0 0}
+.letter-note {margin:9px 0 0;padding-top:8px;border-top:1px dashed var(--edge);font-size:.79rem;line-height:1.6;color:var(--muted);overflow-wrap:anywhere}
+.room-tag {position:absolute;left:48%;bottom:9%;transform:translateX(-50%);padding:2px 8px;border:1px solid #e7b9ca;border-radius:999px;background:#fff1df;color:#613752;font-size:.72rem;font-weight:850;white-space:nowrap;box-shadow:0 2px 7px #3b1a4530}
+.room-tag::after {content:"";position:absolute;right:-4px;top:50%;width:6px;height:6px;transform:translateY(-50%) rotate(45deg);background:#fff1df;border-top:1px solid #e7b9ca;border-right:1px solid #e7b9ca}
+</style>
+</head>
+<body>
+<main class="shell">
+  <header class="masthead">
+  <svg class="room-art" viewBox="0 0 420 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="sky" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#251941"/><stop offset=".58" stop-color="#51346a"/><stop offset="1" stop-color="#966487"/></linearGradient>
+      <radialGradient id="moon-glow"><stop stop-color="#ffdba7" stop-opacity=".6"/><stop offset="1" stop-color="#ffd0aa" stop-opacity="0"/></radialGradient>
+      <linearGradient id="fur" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#fff8ea"/><stop offset="1" stop-color="#f6c9d0"/></linearGradient>
+      <linearGradient id="moon" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#fff0b4"/><stop offset="1" stop-color="#f6b982"/></linearGradient>
+      <path id="spark" d="M0-8C1-2 2-1 8 0 2 1 1 2 0 8-1 2-2 1-8 0-2-1-1-2 0-8Z"/>
+    </defs>
+    <path d="M0 0h420v180H0z" fill="url(#sky)"/>
+    <circle cx="329" cy="49" r="79" fill="url(#moon-glow)"/>
+    <path d="M354 14c-17 6-25 24-18 39 5 12 17 17 29 15-9 11-31 10-42-2-12-13-12-33 1-45 8-7 20-10 30-7Z" fill="url(#moon)" stroke="#f6ce9b" stroke-width=".8"/>
+    <g fill="#ffe3b7">
+      <use href="#spark" x="224" y="30"/><use href="#spark" x="384" y="49"/>
+      <use href="#spark" transform="translate(198 78) scale(.55)"/><use href="#spark" transform="translate(373 85) scale(.6)"/>
+      <use href="#spark" transform="translate(403 21) scale(.47)"/>
+      <circle cx="25" cy="26" r="1.6"/><circle cx="68" cy="16" r="1.4"/><circle cx="110" cy="35" r="1"/><circle cx="151" cy="18" r="1.6"/>
+      <circle cx="255" cy="17" r="1.3"/><circle cx="285" cy="26" r="1.35"/><circle cx="306" cy="12" r="1.4"/><circle cx="366" cy="27" r="1.3"/>
+      <circle cx="391" cy="70" r="1.1"/><circle cx="209" cy="51" r="1.4"/><circle cx="187" cy="121" r="1.1"/>
+    </g>
+    <g fill="none" stroke="#e8b8d5" stroke-width=".6" opacity=".6"><path d="M166 53l17-17 18 7"/><circle cx="166" cy="53" r="1.8"/><circle cx="183" cy="36" r="1.8"/><circle cx="201" cy="43" r="1.8"/></g>
+    <path d="M0 145q39-18 74-9 24-17 55-4 34-16 66 4 40-18 63 4 22-17 46-8 47-29 86 3 14-4 30-2v47H0Z" fill="#b282aa" opacity=".42"/>
+    <path d="M0 161q44-29 79-7 33-14 60 3 27-13 55 4 27-20 59-8 31-16 57 5 31-22 69-10 22-10 41 0v32H0Z" fill="#e3aeca" opacity=".6"/>
+    <path d="M0 174q45-15 78-7 32-13 61 1 36-12 73 0 31-14 59 1 38-12 67 0 33-17 82 0v11H0Z" fill="#f2ced6" opacity=".78"/>
+    <g stroke="#643656" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9">
+      <path d="M368 112l4 8 9 1-6 7 2 9-8-4-8 5 1-9-7-6 9-2Z" fill="#ffe2a6"/>
+      <path d="M366 127h.3m5-.4h.3" stroke-width="1.8"/>
+      <path d="M368 130q1.5 1.8 3-.1" fill="none" stroke-width="1"/>
+      <path d="M247 96c-10-13-14-37-6-44 8-7 21 12 27 31m26-2c1-16 7-42 16-42 10 0 11 29 2 51" fill="url(#fur)"/>
+      <path d="M250 85q-10-19-5-25 5 0 13 23m44-4q4-27 8-29 4 4-2 31" fill="#e995ac" stroke="none"/>
+      <path d="M319 133c11-12 24-6 24 4 0 10-12 17-23 11" fill="#f5d0d6"/>
+      <path d="M248 124c-12 11-17 30-9 44l76 1c10-8 12-30 3-44Z" fill="#9e83c7"/>
+      <path d="M248 131q31 17 64-2l-7 22-15-2-15 11-13-16-15-1Z" fill="#bba5e6"/>
+      <path d="M238 108c1-22 21-33 44-33 23 0 43 10 47 30 5 25-19 37-46 37-28 0-47-12-45-34Z" fill="url(#fur)"/>
+      <path d="M249 117c2-4 12-4 15 0s-1 7-7 7-10-3-8-7Zm52 0c2-4 12-4 15 0s-1 7-7 7-10-3-8-7Z" fill="#ec9bb0" stroke="none"/>
+      <ellipse cx="268" cy="109" rx="2.4" ry="3.4" fill="#4a2948" stroke="none"/>
+      <ellipse cx="299" cy="109" rx="2.4" ry="3.4" fill="#4a2948" stroke="none"/>
+      <path d="m283 114 3 .1-1.4 1.1m0 0q-2 5-5 1m5-1q2 5 5 1" fill="none" stroke-width="1.35"/>
+      <path d="M257 80l2.5 5 5.5.6-4 3.6 1 5.5-5-2.7-5 2.8.9-5.5-4-3.6 5.5-.7Z" fill="#ffd58f" stroke-width="1.15"/>
+      <path d="M257 151q-12-5-14 1c-2 6 5 11 11 10m58-11q12-5 14 1c2 6-5 11-11 10" fill="url(#fur)"/>
+      <ellipse cx="283" cy="165" rx="15" ry="3.6" fill="#fac79f"/>
+      <circle cx="283" cy="149" r="12" fill="#d6adee"/>
+      <path d="M277 149q3-6 9-5m-4 7 2-2m2 5 3-2" stroke="#fff1ef" stroke-width="1.25"/>
+      <path d="M278 161h10l2 4h-14Z" fill="#e5ae8d"/>
+    </g>
+  </svg>
+  <div class="room-title"><p>POCOCHA <span aria-hidden="true">✦</span> 配信スケジュール</p><h1>月あかりの<br>配信室</h1></div>
+  <span class="room-tag">星うさぎ</span>
+</header>
+
+  <div class="stack">
+    <section class="card today" id="today" aria-labelledby="today-heading" data-mode="normal">
+      <svg class="art" viewBox="0 0 120 106" aria-hidden="true" fill="none">
+        <path d="M89 11a24 24 0 1 0 19 39A22 22 0 0 1 89 11Z" fill="currentColor" opacity=".24"/>
+        <path d="M89 11a24 24 0 1 0 19 39A22 22 0 0 1 89 11Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M43 19v14m-7-7h14m61 0v12m-6-6h12M55 50v8m-4-4h8" stroke="currentColor" stroke-linecap="round" stroke-width="2"/>
+        <circle cx="29" cy="45" r="2" fill="currentColor"/>
+      </svg>
+      <h2 class="sr-only" id="today-heading">今日の配信</h2>
+      <div class="date-wrap"><time class="date" id="today-date">今日</time><span class="jst">日本時間</span></div>
+      <div class="schedule">
+        <span class="badge" id="status">通常どおり</span>
+        <p class="result" id="result">通常どおり。プロフィール記載の時間で配信します</p>
+        <p class="note" id="note-row" hidden><span class="note-label">ひとこと</span><span id="note" class="copy"></span></p>
+      </div>
+      <p class="updated">最終更新：<span class="update" id="updated">まだ更新はありません</span></p>
+    </section>
+
+    <section class="card detail" id="news-card" hidden aria-labelledby="news-heading">
+      <h2 id="news-heading"><span aria-hidden="true">📢</span> お知らせ</h2><p class="copy" id="news"></p>
+    </section>
+    <section class="card detail" id="fortune-card" hidden aria-labelledby="fortune-heading">
+      <h2 id="fortune-heading"><span aria-hidden="true">🔮</span> 占いについて</h2><p class="copy" id="fortune"></p>
+    </section>
+
+    <section class="card contact-card" aria-labelledby="contact-heading">
+      <h2 id="contact-heading">おたより窓口</h2>
+      <p class="contact-intro">メールには<strong>ポコチャでのお名前</strong>を入れてね。</p>
+      <div class="actions">
+        <a class="button booking" href="mailto:vrtx.lab.120@gmail.com?subject=%E3%80%90%E3%83%9D%E3%82%B3%E3%83%81%E3%83%A3%E3%80%91%E5%8D%A0%E3%81%84%E4%BA%88%E7%B4%84&amp;body=%E3%83%9D%E3%82%B3%E3%83%81%E3%83%A3%E3%81%A7%E3%81%AE%E3%81%8A%E5%90%8D%E5%89%8D%EF%BC%9A%0D%0A%E3%81%94%E5%B8%8C%E6%9C%9B%E3%81%AE%E6%97%A5%E6%99%82%EF%BC%88%E5%80%99%E8%A3%9C%E3%81%8C%E3%81%82%E3%82%8C%E3%81%B0%EF%BC%89%EF%BC%9A%0D%0A%E9%80%A3%E7%B5%A1%E4%BA%8B%E9%A0%85%EF%BC%9A%0D%0A"><span class="icon" aria-hidden="true">🌙</span><span class="button-text"><strong>占いを予約したい方</strong><small>ご希望の日時を教えてください。</small></span></a>
+        <a class="button question" href="mailto:vrtx.lab.120@gmail.com?subject=%E3%80%90%E3%83%9D%E3%82%B3%E3%83%81%E3%83%A3%E3%80%91%E5%8D%A0%E3%81%84%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%E3%81%AE%E8%B3%AA%E5%95%8F&amp;body=%E3%83%9D%E3%82%B3%E3%83%81%E3%83%A3%E3%81%A7%E3%81%AE%E3%81%8A%E5%90%8D%E5%89%8D%EF%BC%9A%0D%0A%E8%81%9E%E3%81%8D%E3%81%9F%E3%81%84%E3%81%93%E3%81%A8%EF%BC%9A%0D%0A"><span class="icon" aria-hidden="true">🔮</span><span class="button-text"><strong>占いについてちょっと聞きたい方</strong><small>どんな質問でもお気軽に。</small></span></a>
+        <a class="button letter" href="mailto:vrtx.lab.120@gmail.com?subject=%E3%80%90%E3%83%9D%E3%82%B3%E3%83%81%E3%83%A3%E3%80%91%E3%83%A1%E3%83%83%E3%82%BB%E3%83%BC%E3%82%B8&amp;body=%E3%83%9D%E3%82%B3%E3%83%81%E3%83%A3%E3%81%A7%E3%81%AE%E3%81%8A%E5%90%8D%E5%89%8D%EF%BC%9A%0D%0A%E3%83%A1%E3%83%83%E3%82%BB%E3%83%BC%E3%82%B8%EF%BC%9A%0D%0A"><span class="icon" aria-hidden="true">💌</span><span class="button-text"><strong>メッセージを送りたい方</strong><small>応援、ご意見、アドバイスはもちろん、どんな内容でも受け付けています。</small></span></a>
+      </div>
+      <p class="shy">タップすると、用件と記入欄が入ったメールが開きます。</p>
+      <p class="letter-note">悪質な誹謗中傷や嫌がらせには返信しません。星うさぎが見張ってるからね🐰</p>
+    </section>
+  </div>
+
+  <footer class="card footer">
+    <strong>更新の目安</strong>
+    <p>朝9時前 / 13時ごろ / 18:00〜18:30ごろ / 緊急時は21時前。<br>更新がない日はプロフィールの時間どおり。</p>
+  </footer>
+</main>
+
+<!-- Muse: 下のJSONの値だけを編集してください。HTML・CSS・JavaScriptは変更不要です。 -->
+<script id="state" type="application/json">
+{
+  "mode": "normal",
+  "date": "",
+  "start": "",
+  "end": "",
+  "note": "",
+  "updated": "",
+  "news": "",
+  "fortune": ""
+}
+</script>
+<script>
+(() => {
+  "use strict";
+  const byId = (id) => document.getElementById(id);
+  const jst = "Asia/Tokyo";
+  const dateParts = new Intl.DateTimeFormat("ja-JP", {
+    timeZone:jst, year:"numeric", month:"2-digit", day:"2-digit"
+  });
+  const dateLabel = new Intl.DateTimeFormat("ja-JP", {
+    timeZone:jst, year:"numeric", month:"long", day:"numeric", weekday:"short"
+  });
+  const updateLabel = new Intl.DateTimeFormat("ja-JP", {
+    timeZone:jst, year:"numeric", month:"numeric", day:"numeric",
+    hour:"2-digit", minute:"2-digit", hourCycle:"h23"
+  });
+  let state = {};
+  try {
+    const value = JSON.parse(byId("state").textContent);
+    if (value && typeof value === "object" && !Array.isArray(value)) state = value;
+  } catch (_) {
+    // JSONが壊れても通常表示と連絡先は残す。
+  }
+  const value = (name) => typeof state[name] === "string" ? state[name].trim() : "";
+  const validTime = (time) => /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(time);
+  const standard = "通常どおり。プロフィール記載の時間で配信します";
+  function render(now) {
+    const parts = Object.fromEntries(dateParts.formatToParts(now).map(({type, value}) => [type,value]));
+    const today = [parts.year,parts.month,parts.day].join("-");
+    byId("today-date").dateTime = today;
+    byId("today-date").textContent = dateLabel.format(now);
+    const start = value("start");
+    const end = value("end");
+    const matchesToday = value("date") === today;
+    let mode = "normal";
+    if (matchesToday && value("mode") === "off") mode = "off";
+    if (matchesToday && value("mode") === "changed" && validTime(start) && validTime(end)) mode = "changed";
+    byId("today").dataset.mode = mode;
+    byId("status").textContent = {normal:"通常どおり",changed:"時間変更",off:"お休み"}[mode];
+    byId("result").textContent = mode === "changed" ? start + " 〜 " + end : mode === "off" ? "本日はお休みです" : standard;
+    const note = matchesToday ? value("note") : "";
+    byId("note").textContent = note;
+    byId("note-row").hidden = !note;
+    const updated = value("updated");
+    const instant = /^\d{4}-\d\d-\d\dT\d\d:\d\d(?::\d\d(?:\.\d+)?)?(?:Z|[+-]\d\d:\d\d)$/.test(updated)
+      ? new Date(updated) : null;
+    byId("updated").textContent = instant && !Number.isNaN(instant.getTime())
+      ? updateLabel.format(instant) + "（日本時間）" : updated || "まだ更新はありません";
+    for (const field of ["news","fortune"]) {
+      byId(field).textContent = value(field);
+      byId(field + "-card").hidden = !value(field);
+    }
+  }
+  render(new Date());
+  setInterval(() => render(new Date()), 30_000);
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) render(new Date());
+  });
+})();
+</script>
+</body>
+</html>
